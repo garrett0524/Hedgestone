@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+/* ─── Design Tokens ─── */
+@theme inline {
+  /* Colors */
+  --color-bg-base: #0c0e0f;
+  --color-bg-elevated: #131618;
+  --color-bg-surface: #1a1d21;
+  --color-bg-muted: #22262b;
+
+  --color-border-default: #2a2e33;
+  --color-border-subtle: #1e2226;
+  --color-border-accent: #1b5e3b;
+
+  --color-text-primary: #f0ede8;
+  --color-text-secondary: #a09b93;
+  --color-text-muted: #6b6660;
+
+  --color-emerald: #2d7a50;
+  --color-emerald-light: #38956a;
+  --color-emerald-dark: #1b5e3b;
+  --color-emerald-glow: rgba(45, 122, 80, 0.15);
+  --color-emerald-subtle: rgba(45, 122, 80, 0.08);
+
+  --color-gold: #c4a35a;
+  --color-gold-light: #d4b76e;
+  --color-gold-muted: rgba(196, 163, 90, 0.15);
+
+  /* Typography */
+  --font-display: var(--font-heading);
+  --font-body: var(--font-sans);
+
+  /* Spacing */
+  --section-gap: 7rem;
+  --container-max: 1200px;
+  --container-wide: 1400px;
+}
+
+/* ─── Base Styles ─── */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+}
+
+::selection {
+  background-color: rgba(45, 122, 80, 0.3);
+  color: #f0ede8;
+}
+
+/* ─── Focus Styles ─── */
+*:focus-visible {
+  outline: 2px solid var(--color-emerald);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-base);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-default);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* ─── Utility Classes ─── */
+.glass-panel {
+  background: linear-gradient(
+    135deg,
+    rgba(26, 29, 33, 0.8),
+    rgba(19, 22, 24, 0.6)
+  );
+  border: 1px solid var(--color-border-default);
+  backdrop-filter: blur(12px);
+}
+
+.glass-panel-hover:hover {
+  border-color: var(--color-border-accent);
+  box-shadow: 0 0 30px var(--color-emerald-glow);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--color-text-primary) 0%, var(--color-text-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glow-emerald {
+  box-shadow: 0 0 40px var(--color-emerald-glow);
+}
+
+.glow-border {
+  box-shadow: inset 0 0 0 1px var(--color-border-accent), 0 0 20px var(--color-emerald-glow);
+}
+
+.section-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-border-default) 20%,
+    var(--color-border-accent) 50%,
+    var(--color-border-default) 80%,
+    transparent
+  );
+}
+
+/* ─── Animation Utilities ─── */
+@keyframes subtle-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-float {
+  animation: subtle-float 6s ease-in-out infinite;
+}
+
+/* ─── Container ─── */
+.container-default {
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.container-wide {
+  max-width: var(--container-wide);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
